@@ -124,7 +124,7 @@ static protected function TriggerCrewOverLimitWarning ()
 	}
 	else if (LSData.MissionsSinceCrewOverflowShown > class'LSHelpers'.default.CREW_WARNING_GAP)
 	{
-		LSData.MissionsSinceCrewOverflowShown = 0;
+		LSData.MissionsSinceCrewOverflowShown = 1;
 		bShow = true;
 	}
 	else
