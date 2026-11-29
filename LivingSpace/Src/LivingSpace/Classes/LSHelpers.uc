@@ -5,6 +5,9 @@ var config int STARTING_CREW_LIMIT;
 var config name FACILITY_HOLDS_ENGINEER;
 var config name FACILITY_HOLDS_SCIENTIST;
 
+var config array<name> EXCLUDED_CHARACTER_TEMPLATES;
+var config array<name> EXCLUDED_SOLDIER_CLASSES;
+
 // How many missions to wait before showing the warning again
 var config(UI) int CREW_WARNING_GAP;
 
@@ -45,7 +48,7 @@ static function int GetNumberOfHumanSoldiers ()
 
 		if (Soldier != none)
 		{
-			if (Soldier.IsSoldier() && !Soldier.IsRobotic() && !Soldier.IsDead())
+			if (Soldier.IsSoldier() && !Soldier.IsRobotic() && !Soldier.IsDead() && !IsExcludedFromCrew(Soldier))
 			{
 				iSoldiers++;
 			}
@@ -53,4 +56,10 @@ static function int GetNumberOfHumanSoldiers ()
 	}
 
 	return iSoldiers;
+}
+
+static function bool IsExcludedFromCrew (XComGameState_Unit Soldier)
+{
+	return default.EXCLUDED_CHARACTER_TEMPLATES.Find(Soldier.GetMyTemplateName()) != INDEX_NONE
+		|| default.EXCLUDED_SOLDIER_CLASSES.Find(Soldier.GetSoldierClassTemplateName()) != INDEX_NONE;
 }
