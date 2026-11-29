@@ -12,14 +12,26 @@ static event OnPostTemplatesCreated ()
 static protected function PatchLivingQuarters ()
 {
 	local X2StrategyElementTemplateManager TemplateManager;
+	local array<X2DataTemplate> DifficultyVariants;
+	local X2DataTemplate DataTemplate;
 	local X2FacilityTemplate FacilityTemplate;
 
 	TemplateManager = class'X2StrategyElementTemplateManager'.static.GetStrategyElementTemplateManager();
-	FacilityTemplate = X2FacilityTemplate(TemplateManager.FindStrategyElementTemplate('LivingQuarters'));
-	
-	// add crew size limit upgrades
-	FacilityTemplate.Upgrades.AddItem('LivingQuarters_CrewSizeI');
-	FacilityTemplate.Upgrades.AddItem('LivingQuarters_CrewSizeII');
+	TemplateManager.FindDataTemplateAllDifficulties('LivingQuarters', DifficultyVariants);
+
+	foreach DifficultyVariants(DataTemplate)
+	{
+		FacilityTemplate = X2FacilityTemplate(DataTemplate);
+
+		if (FacilityTemplate == none)
+		{
+			continue;
+		}
+
+		// add crew size limit upgrades
+		FacilityTemplate.Upgrades.AddItem('LivingQuarters_CrewSizeI');
+		FacilityTemplate.Upgrades.AddItem('LivingQuarters_CrewSizeII');
+	}
 }
 
 ///////////////////////
