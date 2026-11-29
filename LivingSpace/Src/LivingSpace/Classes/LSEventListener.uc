@@ -22,6 +22,7 @@ static function CHEventListenerTemplate CreateStrategyListeners ()
 	`CREATE_X2TEMPLATE(class'CHEventListenerTemplate', Template, 'LivingSpace_Strategy');
 	Template.AddCHEvent('WillRecoveryTimeModifier', WillRecoveryTimeModifier, ELD_Immediate, `LS_DEFAULT_EVENT_PRIORITY);
 	Template.AddCHEvent('HeadquartersUnitFired', HeadquartersUnitFired, ELD_OnStateSubmitted, `LS_DEFAULT_EVENT_PRIORITY);
+	Template.AddCHEvent('LS_CrewLimitIncreased', CrewLimitIncreased, ELD_OnStateSubmitted, `LS_DEFAULT_EVENT_PRIORITY);
 	Template.RegisterInStrategy = true;
 
 	return Template;
@@ -56,6 +57,13 @@ static protected function float GetRecoveryTimeModifier ()
 }
 
 static protected function EventListenerReturn HeadquartersUnitFired (Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+{
+	`XCOMHQ.HandlePowerOrStaffingChange();
+
+	return ELR_NoInterrupt;
+}
+
+static protected function EventListenerReturn CrewLimitIncreased(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
 {
 	// Force refresh of will recovery projects length
 	`XCOMHQ.HandlePowerOrStaffingChange();
